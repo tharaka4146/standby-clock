@@ -131,9 +131,6 @@ function renderCalendar(date = new Date()) {
       .join(" ");
     cells.push(`<span class="${classes}" aria-label="${cellDate.toDateString()}">${day}</span>`);
   }
-  for (let blank = leadingBlanks + daysInMonth; blank < 42; blank += 1) {
-    cells.push('<span class="calendar-day calendar-blank" aria-hidden="true"></span>');
-  }
 
   elements.calendar.innerHTML = `
     <h2 class="calendar-month">${monthName}</h2>
