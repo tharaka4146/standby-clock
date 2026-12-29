@@ -143,7 +143,7 @@ button { color: inherit; }
   position: absolute;
   top: 0;
   left: 50%;
-  width: 4px;
+  width: 3.5px;
   height: 4.2%;
   border-radius: 999px;
   background: #57575c;
@@ -151,7 +151,7 @@ button { color: inherit; }
 }
 
 .clock-mark.major {
-  width: 5px;
+  width: 4.5px;
   height: 4.8%;
   background: #8e8e93;
   transform-origin: 50% 1042%;
@@ -166,8 +166,10 @@ button { color: inherit; }
   z-index: 2;
   color: #fff;
   font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: clamp(38px, 5vw, 62px);
-  font-weight: 560;
+  font-size: clamp(36px, 4.7vw, 58px);
+  font-weight: 500;
+  font-optical-sizing: auto;
+  font-variation-settings: "wght" 500;
   line-height: 1;
   letter-spacing: -.07em;
   transform: translate(-50%, -50%);
@@ -635,7 +637,7 @@ button { color: inherit; }
 
 @media (max-height: 430px) and (orientation: landscape) {
   .main-page { padding-block: 18px; }
-  .clock-number { font-size: clamp(33px, 5vw, 52px); }
+  .clock-number { font-size: clamp(32px, 4.7vw, 49px); }
   .calendar-month { margin-bottom: 10px; }
   .calendar-grid { row-gap: 7px; }
   .calendar-day { width: clamp(29px, 4vw, 43px); font-size: clamp(18px, 2.6vw, 28px); }
