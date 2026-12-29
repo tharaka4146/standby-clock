@@ -114,10 +114,12 @@ function renderCalendar(date = new Date()) {
   const firstDay = new Date(year, month, 1);
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const monthName = new Intl.DateTimeFormat("en-US", { month: "long" }).format(date);
-  const weekdays = ["S", "M", "T", "W", "T", "F", "S"];
+  const weekdays = ["M", "T", "W", "T", "F", "S", "S"];
 
-  const cells = weekdays.map((day) => `<span class="weekday">${day}</span>`);
-  for (let blank = 0; blank < firstDay.getDay(); blank += 1) {
+  const cells = weekdays.map((day, index) =>
+    `<span class="weekday${index > 4 ? " weekend" : ""}">${day}</span>`);
+  const leadingBlanks = (firstDay.getDay() + 6) % 7;
+  for (let blank = 0; blank < leadingBlanks; blank += 1) {
     cells.push('<span class="calendar-day calendar-blank" aria-hidden="true"></span>');
   }
   for (let day = 1; day <= daysInMonth; day += 1) {
@@ -128,6 +130,9 @@ function renderCalendar(date = new Date()) {
       .filter(Boolean)
       .join(" ");
     cells.push(`<span class="${classes}" aria-label="${cellDate.toDateString()}">${day}</span>`);
+  }
+  for (let blank = leadingBlanks + daysInMonth; blank < 42; blank += 1) {
+    cells.push('<span class="calendar-day calendar-blank" aria-hidden="true"></span>');
   }
 
   elements.calendar.innerHTML = `
