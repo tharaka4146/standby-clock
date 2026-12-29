@@ -108,9 +108,9 @@ button { color: inherit; }
 .main-page {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(18px, 4vw, 72px);
+  gap: clamp(34px, 9.8vw, 104px);
   align-items: center;
-  padding: max(34px, env(safe-area-inset-top)) max(5vw, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(5vw, env(safe-area-inset-left));
+  padding: max(34px, env(safe-area-inset-top)) max(5.7vw, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(5.7vw, env(safe-area-inset-left));
 }
 
 .widget {
@@ -122,11 +122,15 @@ button { color: inherit; }
   justify-content: center;
 }
 
+.clock-widget {
+  transform: translate(.2vw, -3vh);
+}
+
 .is-hidden { display: none !important; }
 
 .analog-clock {
   position: relative;
-  width: min(41vw, 78vh, 520px);
+  width: min(40.6vw, 72vh, 500px);
   aspect-ratio: 1;
 }
 
@@ -139,25 +143,29 @@ button { color: inherit; }
   position: absolute;
   top: 0;
   left: 50%;
-  width: 2px;
-  height: 4.5%;
+  width: 3px;
+  height: 3.8%;
   border-radius: 2px;
-  background: #303033;
-  transform-origin: 50% 1111%;
+  background: #48484a;
+  transform-origin: 50% 1316%;
 }
 
 .clock-mark.major {
-  width: 3px;
-  height: 5.5%;
-  background: #b7b7ba;
-  transform-origin: 50% 909%;
+  width: 4px;
+  height: 4.2%;
+  background: #8e8e93;
+  transform-origin: 50% 1190%;
+}
+
+.clock-mark.quarter {
+  background: #f2f2f7;
 }
 
 .clock-number {
   position: absolute;
   z-index: 2;
   color: #fff;
-  font-size: clamp(31px, 4.15vw, 58px);
+  font-size: clamp(36px, 4.75vw, 60px);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -.07em;
@@ -175,24 +183,24 @@ button { color: inherit; }
 }
 
 .hour-hand {
-  width: clamp(13px, 2.1vw, 29px);
-  height: 27%;
-  margin-left: clamp(-14px, -1.05vw, -6px);
-  background: #fff;
+  width: clamp(15px, 2.35vw, 28px);
+  height: 28.5%;
+  margin-left: clamp(-14px, -1.175vw, -7px);
+  background: #f2f2f7;
 }
 
 .minute-hand {
-  width: clamp(9px, 1.45vw, 19px);
-  height: 40%;
-  margin-left: clamp(-9px, -.725vw, -4px);
-  background: #fff;
+  width: clamp(10px, 1.65vw, 19px);
+  height: 46%;
+  margin-left: clamp(-9px, -.825vw, -5px);
+  background: #f2f2f7;
 }
 
 .second-hand {
   z-index: 5;
-  width: 4px;
+  width: 3px;
   height: 45%;
-  margin-left: -2px;
+  margin-left: -1.5px;
   background: #ff9f0a;
 }
 
@@ -212,11 +220,11 @@ button { color: inherit; }
   z-index: 6;
   top: 50%;
   left: 50%;
-  width: clamp(17px, 2.2vw, 28px);
+  width: clamp(18px, 2vw, 22px);
   aspect-ratio: 1;
-  border: clamp(4px, .55vw, 7px) solid #ff9f0a;
+  border: clamp(4px, .45vw, 5px) solid #ff9f0a;
   border-radius: 50%;
-  background: #fff;
+  background: #d1d1d6;
   transform: translate(-50%, -50%);
 }
 
@@ -617,6 +625,7 @@ button { color: inherit; }
   }
 
   .analog-clock { width: min(78vw, 42vh); }
+  .clock-widget { transform: none; }
   .calendar { width: min(90vw, 440px); }
   .todo-widget { padding: 10px 4%; }
   .has-todos .digital-clock span { font-size: clamp(48px, 16vw, 90px); }
@@ -625,7 +634,7 @@ button { color: inherit; }
 
 @media (max-height: 430px) and (orientation: landscape) {
   .main-page { padding-block: 18px; }
-  .clock-number { font-size: clamp(28px, 4vw, 43px); }
+  .clock-number { font-size: clamp(31px, 4.65vw, 48px); }
   .calendar-month { margin-bottom: 10px; }
   .calendar-grid { row-gap: 7px; }
   .calendar-day { width: clamp(29px, 4vw, 43px); font-size: clamp(18px, 2.6vw, 28px); }

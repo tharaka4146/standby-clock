@@ -59,7 +59,11 @@ function createClockMarks() {
   const fragment = document.createDocumentFragment();
   for (let index = 0; index < 60; index += 1) {
     const mark = document.createElement("i");
-    mark.className = `clock-mark${index % 5 === 0 ? " major" : ""}`;
+    mark.className = [
+      "clock-mark",
+      index % 5 === 0 && "major",
+      index % 15 === 0 && "quarter",
+    ].filter(Boolean).join(" ");
     mark.style.transform = `translateX(-50%) rotate(${index * 6}deg)`;
     fragment.append(mark);
   }
