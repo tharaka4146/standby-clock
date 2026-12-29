@@ -334,6 +334,7 @@ button { color: inherit; }
 }
 
 .calendar-day.weekend:not(.today) { color: var(--muted); }
+.calendar-day.outside-month:not(.today) { color: #242426; }
 .calendar-day.today {
   background: var(--red-soft);
   color: #fff;

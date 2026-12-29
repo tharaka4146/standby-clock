@@ -112,24 +112,26 @@ function renderCalendar(date = new Date()) {
   const year = date.getFullYear();
   const month = date.getMonth();
   const firstDay = new Date(year, month, 1);
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
   const monthName = new Intl.DateTimeFormat("en-US", { month: "long" }).format(date);
   const weekdays = ["M", "T", "W", "T", "F", "S", "S"];
 
   const cells = weekdays.map((day, index) =>
     `<span class="weekday${index > 4 ? " weekend" : ""}">${day}</span>`);
   const leadingBlanks = (firstDay.getDay() + 6) % 7;
-  for (let blank = 0; blank < leadingBlanks; blank += 1) {
-    cells.push('<span class="calendar-day calendar-blank" aria-hidden="true"></span>');
-  }
-  for (let day = 1; day <= daysInMonth; day += 1) {
-    const cellDate = new Date(year, month, day);
-    const today = day === date.getDate();
+  for (let index = 0; index < 42; index += 1) {
+    const cellDate = new Date(year, month, index - leadingBlanks + 1);
+    const inCurrentMonth = cellDate.getFullYear() === year && cellDate.getMonth() === month;
+    const today = inCurrentMonth && cellDate.getDate() === date.getDate();
     const weekend = cellDate.getDay() === 0 || cellDate.getDay() === 6;
-    const classes = ["calendar-day", today && "today", weekend && "weekend"]
+    const classes = [
+      "calendar-day",
+      !inCurrentMonth && "outside-month",
+      today && "today",
+      weekend && "weekend",
+    ]
       .filter(Boolean)
       .join(" ");
-    cells.push(`<span class="${classes}" aria-label="${cellDate.toDateString()}">${day}</span>`);
+    cells.push(`<span class="${classes}" aria-label="${cellDate.toDateString()}">${cellDate.getDate()}</span>`);
   }
 
   elements.calendar.innerHTML = `
