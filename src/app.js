@@ -412,11 +412,11 @@ async function handleAuthentication() {
 }
 
 function primeAudio() {
-  if (!audioContext) {
+  if (!audioContext || audioContext.state === "closed") {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (AudioContext) audioContext = new AudioContext();
   }
-  if (audioContext?.state === "suspended") {
+  if (audioContext && audioContext.state !== "running") {
     return audioContext.resume().catch(() => undefined);
   }
   return Promise.resolve();
@@ -506,6 +506,7 @@ function startTimer() {
   elements.timerHint.textContent = "TAP TIME TO RESET";
 
   const tick = () => {
+    if (audioContext?.state !== "running") primeAudio();
     const remainingMs = Math.max(0, timerDeadline - Date.now());
     const remaining = Math.ceil(remainingMs / 1000);
     const progress = Math.min(100, ((timerDurationMs - remainingMs) / timerDurationMs) * 100);
@@ -632,7 +633,10 @@ function bindEvents() {
   document.addEventListener("pointerdown", primeAudio, { once: true });
   elements.app.addEventListener("pointerdown", revealControls);
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible" && timerDeadline) requestWakeLock();
+    if (document.visibilityState === "visible" && timerDeadline) {
+      requestWakeLock();
+      primeAudio();
+    }
   });
   window.addEventListener("resize", updatePageDots);
 }
