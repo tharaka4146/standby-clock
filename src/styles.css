@@ -186,9 +186,9 @@ button { color: inherit; }
 }
 
 .hour-hand {
-  width: clamp(13px, 1.9vw, 23px);
+  width: clamp(10px, 1.65vw, 19px);
   height: 28.5%;
-  margin-left: clamp(-11.5px, -.95vw, -6.5px);
+  margin-left: clamp(-9px, -.825vw, -5px);
 }
 
 .minute-hand {
@@ -231,9 +231,9 @@ button { color: inherit; }
 
 .second-hand {
   z-index: 5;
-  width: 2px;
+  width: 1.25px;
   height: 45%;
-  margin-left: -1px;
+  margin-left: -.625px;
   background: #ff9f0a;
 }
 
@@ -253,11 +253,23 @@ button { color: inherit; }
   z-index: 6;
   top: 50%;
   left: 50%;
-  width: clamp(16px, 1.7vw, 19px);
+  width: clamp(13px, 1.7vw, 17px);
   aspect-ratio: 1;
-  border: clamp(3px, .36vw, 4px) solid #ff9f0a;
+  border: clamp(2.5px, .32vw, 3.5px) solid #ff9f0a;
+  border-radius: 50%;
+  background: #000;
+  transform: translate(-50%, -50%);
+}
+
+.clock-pin::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32%;
+  aspect-ratio: 1;
   border-radius: 50%;
   background: #d1d1d6;
+  content: "";
   transform: translate(-50%, -50%);
 }
 
