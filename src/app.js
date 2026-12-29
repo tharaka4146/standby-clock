@@ -579,7 +579,15 @@ function bindEvents() {
   elements.standbyTodos.addEventListener("click", handleTodoAction);
   elements.authButton.addEventListener("click", handleAuthentication);
   elements.fullscreenButton.addEventListener("click", enterFullscreen);
-  elements.timerOutput.addEventListener("click", toggleTimer);
+  elements.timerOutput.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    event.preventDefault();
+    event.stopPropagation();
+    toggleTimer();
+  });
+  elements.timerOutput.addEventListener("click", (event) => {
+    if (event.detail === 0) toggleTimer();
+  });
   elements.pages.addEventListener("scroll", updatePageDots, { passive: true });
   elements.pageDots.forEach((dot) => {
     dot.addEventListener("click", () => elements.pages.scrollTo({
