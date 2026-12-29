@@ -324,7 +324,6 @@ button { color: inherit; }
   display: grid;
   width: clamp(39px, 5.7vw, 61px);
   aspect-ratio: 1;
-  margin-block: -1px;
   place-items: center;
   justify-self: center;
   border-radius: 50%;
@@ -335,7 +334,7 @@ button { color: inherit; }
 }
 
 .calendar-day.weekend:not(.today) { color: var(--muted); }
-.calendar-day.outside-month:not(.today) { color: #3a3a3c; }
+.calendar-day.outside-month:not(.today) { color: #48484a; }
 .calendar-day.today {
   background: var(--red-soft);
   color: #fff;
