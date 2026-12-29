@@ -417,15 +417,20 @@ function playDing() {
   const now = audioContext.currentTime;
   const oscillator = audioContext.createOscillator();
   const gain = audioContext.createGain();
-  oscillator.type = "sine";
+  const duration = 3;
+  oscillator.type = "square";
   oscillator.frequency.setValueAtTime(880, now);
-  oscillator.frequency.exponentialRampToValueAtTime(660, now + 0.32);
+  for (let time = 0; time < duration; time += 0.5) {
+    oscillator.frequency.setValueAtTime(time % 1 === 0 ? 880 : 660, now + time);
+    gain.gain.setValueAtTime(0.0001, now + time);
+    gain.gain.exponentialRampToValueAtTime(0.38, now + time + 0.025);
+    gain.gain.setValueAtTime(0.38, now + time + 0.36);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + time + 0.48);
+  }
   gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.28, now + 0.015);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
   oscillator.connect(gain).connect(audioContext.destination);
   oscillator.start(now);
-  oscillator.stop(now + 0.68);
+  oscillator.stop(now + duration);
 }
 
 async function requestWakeLock() {
@@ -486,7 +491,7 @@ function finishTimer() {
   elements.timerLabel.textContent = "DONE";
   elements.timerHint.textContent = "TAP TIME TO RESET";
   playDing();
-  navigator.vibrate?.([180]);
+  navigator.vibrate?.([300, 180, 300, 180, 300, 180, 300, 180, 300]);
 }
 
 function resetTimer() {
