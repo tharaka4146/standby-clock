@@ -54,6 +54,7 @@ let timerInterval = null;
 let timerResetTimeout = null;
 let selectedTimerSeconds = defaultTimerSeconds;
 let audioContext = null;
+let audioKeepAlive = null;
 let wakeLock = null;
 let toastTimeout = null;
 let controlsTimeout = null;
@@ -415,18 +416,37 @@ function primeAudio() {
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     if (AudioContext) audioContext = new AudioContext();
   }
-  if (audioContext?.state === "suspended") audioContext.resume();
+  if (audioContext?.state === "suspended") {
+    return audioContext.resume().catch(() => undefined);
+  }
+  return Promise.resolve();
 }
 
-function playDing() {
-  primeAudio();
+function startAudioKeepAlive() {
+  if (!audioContext || audioKeepAlive) return;
+  const oscillator = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  oscillator.frequency.value = 30;
+  gain.gain.value = 0.00001;
+  oscillator.connect(gain).connect(audioContext.destination);
+  oscillator.start();
+  audioKeepAlive = oscillator;
+}
+
+function stopAudioKeepAlive() {
+  audioKeepAlive?.stop();
+  audioKeepAlive = null;
+}
+
+async function playDing() {
+  await primeAudio();
   if (!audioContext) return;
   const now = audioContext.currentTime;
 
   const strikeBell = (startTime) => {
     [
-      { frequency: 659.25, volume: 0.2 },
-      { frequency: 1318.5, volume: 0.025 },
+      { frequency: 659.25, volume: 0.3 },
+      { frequency: 1318.5, volume: 0.04 },
     ].forEach(({ frequency, volume }) => {
       const oscillator = audioContext.createOscillator();
       const gain = audioContext.createGain();
@@ -470,6 +490,7 @@ function renderTimer(seconds = selectedTimerSeconds) {
 
 function startTimer() {
   primeAudio();
+  startAudioKeepAlive();
   requestWakeLock();
   clearTimeout(timerResetTimeout);
   selectedTimerSeconds = defaultTimerSeconds;
@@ -528,6 +549,7 @@ function resetTimer() {
   elements.timerLabel.textContent = "REST TIMER";
   elements.timerHint.textContent = "TAP TIME TO START";
   renderTimer(defaultTimerSeconds);
+  stopAudioKeepAlive();
   wakeLock?.release();
 }
 
