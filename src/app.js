@@ -38,6 +38,8 @@ const elements = {
   timerOutput: $("#timerOutput"),
   timerLabel: $("#timerLabel"),
   timerHint: $("#timerHint"),
+  timerClockTime: $("#timerClockTime"),
+  timerClockPeriod: $("#timerClockPeriod"),
   toast: $("#toast"),
 };
 
@@ -99,12 +101,16 @@ function updateTime() {
     minute: "2-digit",
     hour12: true,
   }).formatToParts(now);
-  elements.digitalTime.textContent = parts
+  const formattedTime = parts
     .filter((part) => part.type === "hour" || part.type === "minute" || part.type === "literal")
     .map((part) => part.value)
     .join("")
     .trim();
-  elements.digitalPeriod.textContent = parts.find((part) => part.type === "dayPeriod")?.value ?? "";
+  const formattedPeriod = parts.find((part) => part.type === "dayPeriod")?.value ?? "";
+  elements.digitalTime.textContent = formattedTime;
+  elements.digitalPeriod.textContent = formattedPeriod;
+  elements.timerClockTime.textContent = formattedTime;
+  elements.timerClockPeriod.textContent = formattedPeriod;
 
   requestAnimationFrame(updateTime);
 }
@@ -419,8 +425,8 @@ function playDing() {
 
   const strikeBell = (startTime) => {
     [
-      { frequency: 1046.5, volume: 0.28 },
-      { frequency: 2093, volume: 0.07 },
+      { frequency: 659.25, volume: 0.2 },
+      { frequency: 1318.5, volume: 0.025 },
     ].forEach(({ frequency, volume }) => {
       const oscillator = audioContext.createOscillator();
       const gain = audioContext.createGain();
@@ -428,10 +434,10 @@ function playDing() {
       oscillator.frequency.setValueAtTime(frequency, startTime);
       gain.gain.setValueAtTime(0.0001, startTime);
       gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.008);
-      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.48);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.55);
       oscillator.connect(gain).connect(audioContext.destination);
       oscillator.start(startTime);
-      oscillator.stop(startTime + 0.5);
+      oscillator.stop(startTime + 0.57);
     });
   };
 
