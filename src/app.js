@@ -7,6 +7,7 @@ const elements = {
   mainPage: $("#mainPage"),
   analogClock: $("#analogClock"),
   clockMarks: $("#clockMarks"),
+  clockNumbers: $("#clockNumbers"),
   hourHand: $("#hourHand"),
   minuteHand: $("#minuteHand"),
   secondHand: $("#secondHand"),
@@ -52,6 +53,7 @@ let selectedTimerSeconds = defaultTimerSeconds;
 let audioContext = null;
 let wakeLock = null;
 let toastTimeout = null;
+let controlsTimeout = null;
 
 function createClockMarks() {
   const fragment = document.createDocumentFragment();
@@ -62,6 +64,18 @@ function createClockMarks() {
     fragment.append(mark);
   }
   elements.clockMarks.append(fragment);
+
+  const numbers = document.createDocumentFragment();
+  for (let value = 1; value <= 12; value += 1) {
+    const number = document.createElement("span");
+    const angle = value * 30 * (Math.PI / 180);
+    number.className = "clock-number";
+    number.textContent = value;
+    number.style.left = `${50 + Math.sin(angle) * 36.5}%`;
+    number.style.top = `${50 - Math.cos(angle) * 36.5}%`;
+    numbers.append(number);
+  }
+  elements.clockNumbers.append(numbers);
 }
 
 function updateTime() {
@@ -94,24 +108,22 @@ function renderCalendar(date = new Date()) {
   const year = date.getFullYear();
   const month = date.getMonth();
   const firstDay = new Date(year, month, 1);
-  const gridStart = new Date(year, month, 1 - firstDay.getDay());
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
   const monthName = new Intl.DateTimeFormat("en-US", { month: "long" }).format(date);
   const weekdays = ["S", "M", "T", "W", "T", "F", "S"];
 
   const cells = weekdays.map((day) => `<span class="weekday">${day}</span>`);
-  for (let index = 0; index < 42; index += 1) {
-    const cellDate = new Date(gridStart);
-    cellDate.setDate(gridStart.getDate() + index);
-    const outside = cellDate.getMonth() !== month;
-    const today =
-      cellDate.getFullYear() === date.getFullYear() &&
-      cellDate.getMonth() === date.getMonth() &&
-      cellDate.getDate() === date.getDate();
+  for (let blank = 0; blank < firstDay.getDay(); blank += 1) {
+    cells.push('<span class="calendar-day calendar-blank" aria-hidden="true"></span>');
+  }
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    const cellDate = new Date(year, month, day);
+    const today = day === date.getDate();
     const weekend = cellDate.getDay() === 0 || cellDate.getDay() === 6;
-    const classes = ["calendar-day", outside && "outside", today && "today", weekend && "weekend"]
+    const classes = ["calendar-day", today && "today", weekend && "weekend"]
       .filter(Boolean)
       .join(" ");
-    cells.push(`<span class="${classes}" aria-label="${cellDate.toDateString()}">${cellDate.getDate()}</span>`);
+    cells.push(`<span class="${classes}" aria-label="${cellDate.toDateString()}">${day}</span>`);
   }
 
   elements.calendar.innerHTML = `
@@ -494,6 +506,14 @@ function showToast(message) {
   toastTimeout = window.setTimeout(() => elements.toast.classList.remove("is-visible"), 3200);
 }
 
+function revealControls() {
+  clearTimeout(controlsTimeout);
+  elements.app.classList.add("controls-visible");
+  controlsTimeout = window.setTimeout(() => {
+    if (!elements.managerDialog.open) elements.app.classList.remove("controls-visible");
+  }, 2800);
+}
+
 function bindEvents() {
   elements.manageButton.addEventListener("click", () => elements.managerDialog.showModal());
   elements.closeManager.addEventListener("click", () => elements.managerDialog.close());
@@ -527,6 +547,7 @@ function bindEvents() {
     }));
   });
   document.addEventListener("pointerdown", primeAudio, { once: true });
+  elements.app.addEventListener("pointerdown", revealControls);
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible" && timerDeadline) requestWakeLock();
   });
@@ -547,5 +568,6 @@ bindEvents();
 initializeFirebase();
 registerServiceWorker();
 requestAnimationFrame(updateTime);
+revealControls();
 
 window.setInterval(() => renderCalendar(), 60_000);
