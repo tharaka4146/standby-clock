@@ -153,12 +153,12 @@ button { color: inherit; }
 .clock-mark.major {
   width: 3.625px;
   height: 4.8%;
-  background: #8e8e93;
+  background: #fff;
   transform-origin: 50% 1042%;
 }
 
 .clock-mark.quarter {
-  background: #e5e5ea;
+  background: #fff;
 }
 
 .clock-number {
@@ -243,9 +243,9 @@ button { color: inherit; }
 
 .second-hand {
   z-index: 5;
-  width: 1.8px;
+  width: 2.7px;
   height: 45%;
-  margin-left: -.9px;
+  margin-left: -1.35px;
   background: #ff9f0a;
 }
 
@@ -274,15 +274,7 @@ button { color: inherit; }
 }
 
 .clock-pin::after {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 32%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #d1d1d6;
-  content: "";
-  transform: translate(-50%, -50%);
+  content: none;
 }
 
 .calendar-widget {
