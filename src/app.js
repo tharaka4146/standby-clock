@@ -417,17 +417,13 @@ function playDing() {
   const now = audioContext.currentTime;
   const oscillator = audioContext.createOscillator();
   const gain = audioContext.createGain();
-  const duration = 3;
-  oscillator.type = "square";
+  const duration = 1;
+  oscillator.type = "sine";
   oscillator.frequency.setValueAtTime(880, now);
-  for (let time = 0; time < duration; time += 0.5) {
-    oscillator.frequency.setValueAtTime(time % 1 === 0 ? 880 : 660, now + time);
-    gain.gain.setValueAtTime(0.0001, now + time);
-    gain.gain.exponentialRampToValueAtTime(0.38, now + time + 0.025);
-    gain.gain.setValueAtTime(0.38, now + time + 0.36);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + time + 0.48);
-  }
+  oscillator.frequency.exponentialRampToValueAtTime(660, now + duration);
   gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.exponentialRampToValueAtTime(0.3, now + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
   oscillator.connect(gain).connect(audioContext.destination);
   oscillator.start(now);
   oscillator.stop(now + duration);
@@ -491,7 +487,7 @@ function finishTimer() {
   elements.timerLabel.textContent = "DONE";
   elements.timerHint.textContent = "TAP TIME TO RESET";
   playDing();
-  navigator.vibrate?.([300, 180, 300, 180, 300, 180, 300, 180, 300]);
+  navigator.vibrate?.([250]);
 }
 
 function resetTimer() {
