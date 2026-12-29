@@ -10,6 +10,12 @@
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
 }
 
+@property --timer-progress {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+
 * { box-sizing: border-box; }
 
 html,
@@ -481,8 +487,27 @@ button { color: inherit; }
   touch-action: manipulation;
 }
 
-.timer-output.is-running { color: #fff; }
+.timer-output.is-running {
+  background: linear-gradient(
+    to top,
+    var(--red) 0%,
+    var(--red) var(--timer-progress),
+    #fff var(--timer-progress),
+    #fff 100%
+  );
+  background-clip: text;
+  color: transparent;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: drain-timer-fill .45s ease-out;
+}
+
 .timer-output.is-done { animation: pulse 1s ease-in-out 2; }
+
+@keyframes drain-timer-fill {
+  from { --timer-progress: 100%; }
+  to { --timer-progress: 0%; }
+}
 
 @keyframes pulse {
   50% { color: #fff; transform: scale(1.025); }

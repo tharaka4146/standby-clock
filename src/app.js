@@ -473,9 +473,11 @@ function startTimer() {
   requestWakeLock();
   clearTimeout(timerResetTimeout);
   selectedTimerSeconds = defaultTimerSeconds;
-  timerDeadline = Date.now() + defaultTimerSeconds * 1000;
+  const timerDurationMs = defaultTimerSeconds * 1000;
+  timerDeadline = Date.now() + timerDurationMs;
   clearInterval(timerInterval);
   elements.timerPage.classList.remove("is-flashing");
+  elements.timerOutput.style.setProperty("--timer-progress", "0%");
   elements.timerOutput.classList.remove("is-done");
   elements.timerOutput.classList.add("is-running");
   elements.timerOutput.setAttribute("aria-label", "Reset rest timer");
@@ -483,7 +485,10 @@ function startTimer() {
   elements.timerHint.textContent = "TAP TIME TO RESET";
 
   const tick = () => {
-    const remaining = Math.max(0, Math.ceil((timerDeadline - Date.now()) / 1000));
+    const remainingMs = Math.max(0, timerDeadline - Date.now());
+    const remaining = Math.ceil(remainingMs / 1000);
+    const progress = Math.min(100, ((timerDurationMs - remainingMs) / timerDurationMs) * 100);
+    elements.timerOutput.style.setProperty("--timer-progress", `${progress}%`);
     renderTimer(remaining);
     if (remaining === 0) finishTimer();
   };
@@ -517,6 +522,7 @@ function resetTimer() {
   timerDeadline = null;
   selectedTimerSeconds = defaultTimerSeconds;
   elements.timerPage.classList.remove("is-flashing");
+  elements.timerOutput.style.removeProperty("--timer-progress");
   elements.timerOutput.classList.remove("is-running", "is-done");
   elements.timerOutput.setAttribute("aria-label", "Start rest timer");
   elements.timerLabel.textContent = "REST TIMER";
