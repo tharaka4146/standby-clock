@@ -34,10 +34,10 @@ const elements = {
   accountHelp: $("#accountHelp"),
   syncState: $("#syncState"),
   fullscreenButton: $("#fullscreenButton"),
+  timerPage: $("#timerPage"),
   timerOutput: $("#timerOutput"),
   timerLabel: $("#timerLabel"),
-  timerCancel: $("#timerCancel"),
-  timerPresets: [...document.querySelectorAll("[data-seconds]")],
+  timerHint: $("#timerHint"),
   toast: $("#toast"),
 };
 
@@ -451,15 +451,18 @@ function renderTimer(seconds = selectedTimerSeconds) {
   elements.timerOutput.textContent = formatDuration(seconds);
 }
 
-function startTimer(seconds) {
+function startTimer() {
   primeAudio();
   requestWakeLock();
-  selectedTimerSeconds = seconds;
-  timerDeadline = Date.now() + seconds * 1000;
+  selectedTimerSeconds = defaultTimerSeconds;
+  timerDeadline = Date.now() + defaultTimerSeconds * 1000;
   clearInterval(timerInterval);
+  elements.timerPage.classList.remove("is-flashing");
   elements.timerOutput.classList.remove("is-done");
   elements.timerOutput.classList.add("is-running");
+  elements.timerOutput.setAttribute("aria-label", "Reset two minute timer");
   elements.timerLabel.textContent = "RESTING";
+  elements.timerHint.textContent = "TAP TIME TO RESET";
 
   const tick = () => {
     const remaining = Math.max(0, Math.ceil((timerDeadline - Date.now()) / 1000));
@@ -476,19 +479,36 @@ function finishTimer() {
   timerDeadline = null;
   elements.timerOutput.classList.remove("is-running");
   elements.timerOutput.classList.add("is-done");
+  elements.timerPage.classList.remove("is-flashing");
+  void elements.timerPage.offsetWidth;
+  elements.timerPage.classList.add("is-flashing");
+  elements.timerOutput.setAttribute("aria-label", "Reset two minute timer");
   elements.timerLabel.textContent = "DONE";
+  elements.timerHint.textContent = "TAP TIME TO RESET";
   playDing();
   navigator.vibrate?.([180]);
 }
 
-function cancelTimer() {
+function resetTimer() {
   clearInterval(timerInterval);
   timerInterval = null;
   timerDeadline = null;
+  selectedTimerSeconds = defaultTimerSeconds;
+  elements.timerPage.classList.remove("is-flashing");
   elements.timerOutput.classList.remove("is-running", "is-done");
+  elements.timerOutput.setAttribute("aria-label", "Start two minute timer");
   elements.timerLabel.textContent = "REST TIMER";
-  renderTimer();
+  elements.timerHint.textContent = "TAP TIME TO START";
+  renderTimer(defaultTimerSeconds);
   wakeLock?.release();
+}
+
+function toggleTimer() {
+  if (timerDeadline || elements.timerOutput.classList.contains("is-done")) {
+    resetTimer();
+  } else {
+    startTimer();
+  }
 }
 
 function updatePageDots() {
@@ -543,10 +563,7 @@ function bindEvents() {
   elements.standbyTodos.addEventListener("click", handleTodoAction);
   elements.authButton.addEventListener("click", handleAuthentication);
   elements.fullscreenButton.addEventListener("click", enterFullscreen);
-  elements.timerPresets.forEach((button) => {
-    button.addEventListener("click", () => startTimer(Number(button.dataset.seconds)));
-  });
-  elements.timerCancel.addEventListener("click", cancelTimer);
+  elements.timerOutput.addEventListener("click", toggleTimer);
   elements.pages.addEventListener("scroll", updatePageDots, { passive: true });
   elements.pageDots.forEach((dot) => {
     dot.addEventListener("click", () => elements.pages.scrollTo({

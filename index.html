@@ -56,16 +56,10 @@
           </section>
         </article>
 
-        <article class="page timer-page" id="timerPage" aria-label="Workout rest timer">
+        <article class="page timer-page" id="timerPage" aria-label="Two minute rest timer">
           <p class="timer-label" id="timerLabel">REST TIMER</p>
-          <output class="timer-output" id="timerOutput" aria-live="polite">02:00</output>
-          <div class="timer-presets" aria-label="Timer presets">
-            <button data-seconds="120">2 MIN</button>
-            <button data-seconds="300">5 MIN</button>
-            <button data-seconds="1800">30 MIN</button>
-            <button data-seconds="3600">1 HOUR</button>
-          </div>
-          <button class="timer-cancel" id="timerCancel">Cancel</button>
+          <button class="timer-output" id="timerOutput" type="button" aria-label="Start two minute timer">02:00</button>
+          <p class="timer-hint" id="timerHint">TAP TIME TO START</p>
         </article>
       </section>
 
