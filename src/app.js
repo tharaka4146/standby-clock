@@ -42,7 +42,7 @@ const elements = {
 };
 
 const STORAGE_KEY = "standby.todos.v1";
-const defaultTimerSeconds = 120;
+const defaultTimerSeconds = 2;
 let todos = loadLocalTodos();
 let currentUser = null;
 let firebase = null;
@@ -461,7 +461,7 @@ function startTimer() {
   elements.timerPage.classList.remove("is-flashing");
   elements.timerOutput.classList.remove("is-done");
   elements.timerOutput.classList.add("is-running");
-  elements.timerOutput.setAttribute("aria-label", "Reset two minute timer");
+  elements.timerOutput.setAttribute("aria-label", "Reset rest timer");
   elements.timerLabel.textContent = "RESTING";
   elements.timerHint.textContent = "TAP TIME TO RESET";
 
@@ -483,7 +483,7 @@ function finishTimer() {
   elements.timerPage.classList.remove("is-flashing");
   void elements.timerPage.offsetWidth;
   elements.timerPage.classList.add("is-flashing");
-  elements.timerOutput.setAttribute("aria-label", "Reset two minute timer");
+  elements.timerOutput.setAttribute("aria-label", "Reset rest timer");
   elements.timerLabel.textContent = "DONE";
   elements.timerHint.textContent = "TAP TIME TO RESET";
   playDing();
@@ -497,7 +497,7 @@ function resetTimer() {
   selectedTimerSeconds = defaultTimerSeconds;
   elements.timerPage.classList.remove("is-flashing");
   elements.timerOutput.classList.remove("is-running", "is-done");
-  elements.timerOutput.setAttribute("aria-label", "Start two minute timer");
+  elements.timerOutput.setAttribute("aria-label", "Start rest timer");
   elements.timerLabel.textContent = "REST TIMER";
   elements.timerHint.textContent = "TAP TIME TO START";
   renderTimer(defaultTimerSeconds);
