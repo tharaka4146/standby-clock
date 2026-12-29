@@ -284,10 +284,9 @@ button { color: inherit; }
 
 .calendar {
   width: min(41.5vw, 560px);
-  height: min(73vh, 410px);
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
   font-variant-numeric: proportional-nums;
-  transform: translateX(-.6vw);
+  transform: translate(-.6vw, 2px);
 }
 
 .calendar-month {
@@ -329,7 +328,7 @@ button { color: inherit; }
   justify-self: center;
   border-radius: 50%;
   color: #f2f2f7;
-  font-size: clamp(23px, 3.2vw, 39px);
+  font-size: clamp(22px, calc(3.2vw - 1px), 38px);
   font-weight: 500;
   line-height: 1;
 }
@@ -703,7 +702,7 @@ button { color: inherit; }
   .clock-number { font-size: clamp(32px, 4.7vw, 49px); }
   .calendar-month { margin-bottom: 10px; }
   .calendar-grid { row-gap: 7px; }
-  .calendar-day { width: clamp(29px, 4vw, 43px); font-size: clamp(18px, 2.6vw, 28px); }
+  .calendar-day { width: clamp(29px, 4vw, 43px); font-size: clamp(17px, calc(2.6vw - 1px), 27px); }
   .calendar-day:not(.calendar-blank) { transform: scale(1.15); }
   .weekday { padding-bottom: 2px; font-size: clamp(18px, 2.55vw, 30px); }
   .todo-widget { padding-block: 20px; }
