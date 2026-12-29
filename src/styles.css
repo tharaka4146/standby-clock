@@ -290,7 +290,7 @@ button { color: inherit; }
 }
 
 .calendar-month {
-  margin: 0 0 1px;
+  margin: 0 0 13px;
   padding-left: 4%;
   color: var(--red-soft);
   font-size: clamp(26px, 3.4vw, 43px);
@@ -700,7 +700,7 @@ button { color: inherit; }
 @media (max-height: 430px) and (orientation: landscape) {
   .main-page { padding-block: 18px; }
   .clock-number { font-size: clamp(32px, 4.7vw, 49px); }
-  .calendar-month { margin-bottom: 10px; }
+  .calendar-month { margin-bottom: 13px; }
   .calendar-grid { row-gap: 7px; }
   .calendar-day { width: clamp(29px, 4vw, 43px); font-size: clamp(17px, calc(2.6vw - 1px), 27px); }
   .calendar-day:not(.calendar-blank) { transform: scale(1.15); }
