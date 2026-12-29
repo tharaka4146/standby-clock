@@ -143,7 +143,7 @@ button { color: inherit; }
   position: absolute;
   top: 0;
   left: 50%;
-  width: 2.25px;
+  width: 2.875px;
   height: 4.2%;
   border-radius: 999px;
   background: #57575c;
@@ -151,7 +151,7 @@ button { color: inherit; }
 }
 
 .clock-mark.major {
-  width: 2.75px;
+  width: 3.625px;
   height: 4.8%;
   background: #8e8e93;
   transform-origin: 50% 1042%;
