@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="StandBy" />
+    <meta name="description" content="A private StandBy clock, calendar, todo list, and workout timer." />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./assets/icon.svg" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <title>StandBy</title>
+  </head>
+  <body>
+    <main class="app" id="app">
+      <header class="topbar">
+        <button class="icon-button" id="manageButton" aria-label="Manage todos" title="Manage todos">
+          <span aria-hidden="true">☰</span>
+        </button>
+        <p class="sync-state" id="syncState">Saved on this device</p>
+        <button class="icon-button" id="fullscreenButton" aria-label="Enter fullscreen" title="Enter fullscreen">
+          <span aria-hidden="true">⛶</span>
+        </button>
+      </header>
+
+      <section class="pages" id="pages" aria-label="StandBy widgets">
+        <article class="page main-page" id="mainPage" aria-label="Clock and calendar">
+          <section class="widget clock-widget" id="clockWidget">
+            <div class="analog-clock" id="analogClock" aria-label="Analog clock">
+              <div class="clock-marks" id="clockMarks" aria-hidden="true"></div>
+              <span class="clock-number n12">12</span>
+              <span class="clock-number n3">3</span>
+              <span class="clock-number n6">6</span>
+              <span class="clock-number n9">9</span>
+              <div class="hand hour-hand" id="hourHand"></div>
+              <div class="hand minute-hand" id="minuteHand"></div>
+              <div class="hand second-hand" id="secondHand"></div>
+              <div class="clock-pin"></div>
+            </div>
+          </section>
+
+          <section class="widget todo-widget is-hidden" id="todoWidget" aria-label="Todos">
+            <div class="todo-display-header">
+              <p class="eyebrow">TODAY</p>
+              <span class="todo-count" id="todoCount"></span>
+            </div>
+            <ul class="standby-todos" id="standbyTodos"></ul>
+            <div class="completed-preview" id="completedPreview"></div>
+          </section>
+
+          <section class="widget calendar-widget" id="calendarWidget" aria-label="Calendar">
+            <div class="digital-clock is-hidden" id="digitalClock">
+              <span id="digitalTime">10:42</span><small id="digitalPeriod">AM</small>
+            </div>
+            <div class="calendar" id="calendar"></div>
+          </section>
+        </article>
+
+        <article class="page timer-page" id="timerPage" aria-label="Workout rest timer">
+          <p class="timer-label" id="timerLabel">REST TIMER</p>
+          <output class="timer-output" id="timerOutput" aria-live="polite">02:00</output>
+          <div class="timer-presets" aria-label="Timer presets">
+            <button data-seconds="120">2 MIN</button>
+            <button data-seconds="300">5 MIN</button>
+            <button data-seconds="1800">30 MIN</button>
+            <button data-seconds="3600">1 HOUR</button>
+          </div>
+          <button class="timer-cancel" id="timerCancel">Cancel</button>
+        </article>
+      </section>
+
+      <nav class="page-dots" aria-label="Choose widget page">
+        <button class="dot is-active" data-page="0" aria-label="Clock page"></button>
+        <button class="dot" data-page="1" aria-label="Timer page"></button>
+      </nav>
+    </main>
+
+    <dialog class="manager" id="managerDialog">
+      <div class="manager-shell">
+        <header class="manager-header">
+          <div>
+            <p class="eyebrow">STANDBY</p>
+            <h1>Todos</h1>
+          </div>
+          <button class="icon-button" id="closeManager" aria-label="Close todo manager">×</button>
+        </header>
+
+        <section class="account-row">
+          <div>
+            <strong id="accountName">Local mode</strong>
+            <p id="accountHelp">Configure Firebase to sync across devices.</p>
+          </div>
+          <button class="secondary-button" id="authButton">Sign in with Google</button>
+        </section>
+
+        <form class="todo-form" id="todoForm">
+          <label for="todoInput">Add a todo</label>
+          <div class="todo-entry">
+            <input id="todoInput" name="todo" maxlength="160" autocomplete="off" placeholder="What needs doing?" required />
+            <button type="submit">Add</button>
+          </div>
+        </form>
+
+        <section class="manager-list-section">
+          <div class="list-heading">
+            <h2>All tasks</h2>
+            <span id="managerCount"></span>
+          </div>
+          <ul class="manager-list" id="managerList"></ul>
+          <p class="empty-message" id="emptyMessage">No todos yet. Add one above.</p>
+        </section>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
