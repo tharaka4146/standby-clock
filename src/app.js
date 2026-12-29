@@ -44,7 +44,7 @@ const elements = {
 };
 
 const STORAGE_KEY = "standby.todos.v1";
-const defaultTimerSeconds = 2;
+const defaultTimerSeconds = 10;
 let todos = loadLocalTodos();
 let currentUser = null;
 let firebase = null;

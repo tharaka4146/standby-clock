@@ -500,6 +500,7 @@ button { color: inherit; }
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   animation: drain-timer-fill .45s ease-out;
+  transition: --timer-progress .28s linear;
 }
 
 .timer-output.is-done { animation: pulse 1s ease-in-out 2; }
