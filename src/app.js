@@ -75,8 +75,8 @@ function createClockMarks() {
     const angle = value * 30 * (Math.PI / 180);
     number.className = "clock-number";
     number.textContent = value;
-    number.style.left = `${50 + Math.sin(angle) * 36.5}%`;
-    number.style.top = `${50 - Math.cos(angle) * 36.5}%`;
+    number.style.left = `${50 + Math.sin(angle) * 38}%`;
+    number.style.top = `${50 - Math.cos(angle) * 38}%`;
     numbers.append(number);
   }
   elements.clockNumbers.append(numbers);
