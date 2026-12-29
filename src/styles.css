@@ -123,7 +123,7 @@ button { color: inherit; }
 }
 
 .clock-widget {
-  transform: translateX(.2vw);
+  transform: translate(.2vw, -2.4vh);
 }
 
 .is-hidden { display: none !important; }
@@ -143,7 +143,7 @@ button { color: inherit; }
   position: absolute;
   top: 0;
   left: 50%;
-  width: 3.5px;
+  width: 2.25px;
   height: 4.2%;
   border-radius: 999px;
   background: #57575c;
@@ -151,7 +151,7 @@ button { color: inherit; }
 }
 
 .clock-mark.major {
-  width: 4.5px;
+  width: 2.75px;
   height: 4.8%;
   background: #8e8e93;
   transform-origin: 50% 1042%;
@@ -167,9 +167,9 @@ button { color: inherit; }
   color: #fff;
   font-family: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: clamp(36px, 4.7vw, 58px);
-  font-weight: 500;
+  font-weight: 600;
   font-optical-sizing: auto;
-  font-variation-settings: "wght" 500;
+  font-variation-settings: "wght" 600;
   line-height: 1;
   letter-spacing: -.07em;
   transform: translate(-50%, -50%);
