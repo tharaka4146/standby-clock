@@ -1,4 +1,4 @@
-const CACHE_NAME = "standby-v22";
+const CACHE_NAME = "standby-v23";
 const APP_SHELL = [
   "./",
   "./index.html",
