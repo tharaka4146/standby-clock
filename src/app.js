@@ -49,6 +49,7 @@ let firebase = null;
 let unsubscribeTodos = null;
 let timerDeadline = null;
 let timerInterval = null;
+let timerResetTimeout = null;
 let selectedTimerSeconds = defaultTimerSeconds;
 let audioContext = null;
 let wakeLock = null;
@@ -415,18 +416,27 @@ function playDing() {
   primeAudio();
   if (!audioContext) return;
   const now = audioContext.currentTime;
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
-  const duration = 1;
-  oscillator.type = "sine";
-  oscillator.frequency.setValueAtTime(880, now);
-  oscillator.frequency.exponentialRampToValueAtTime(660, now + duration);
-  gain.gain.setValueAtTime(0.0001, now);
-  gain.gain.exponentialRampToValueAtTime(0.3, now + 0.015);
-  gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
-  oscillator.connect(gain).connect(audioContext.destination);
-  oscillator.start(now);
-  oscillator.stop(now + duration);
+
+  const strikeBell = (startTime) => {
+    [
+      { frequency: 1046.5, volume: 0.28 },
+      { frequency: 2093, volume: 0.07 },
+    ].forEach(({ frequency, volume }) => {
+      const oscillator = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      oscillator.type = "sine";
+      oscillator.frequency.setValueAtTime(frequency, startTime);
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.48);
+      oscillator.connect(gain).connect(audioContext.destination);
+      oscillator.start(startTime);
+      oscillator.stop(startTime + 0.5);
+    });
+  };
+
+  strikeBell(now);
+  strikeBell(now + 0.42);
 }
 
 async function requestWakeLock() {
@@ -455,6 +465,7 @@ function renderTimer(seconds = selectedTimerSeconds) {
 function startTimer() {
   primeAudio();
   requestWakeLock();
+  clearTimeout(timerResetTimeout);
   selectedTimerSeconds = defaultTimerSeconds;
   timerDeadline = Date.now() + defaultTimerSeconds * 1000;
   clearInterval(timerInterval);
@@ -487,12 +498,16 @@ function finishTimer() {
   elements.timerLabel.textContent = "DONE";
   elements.timerHint.textContent = "TAP TIME TO RESET";
   playDing();
-  navigator.vibrate?.([250]);
+  navigator.vibrate?.([100, 150, 100]);
+  clearTimeout(timerResetTimeout);
+  timerResetTimeout = window.setTimeout(resetTimer, 1300);
 }
 
 function resetTimer() {
   clearInterval(timerInterval);
+  clearTimeout(timerResetTimeout);
   timerInterval = null;
+  timerResetTimeout = null;
   timerDeadline = null;
   selectedTimerSeconds = defaultTimerSeconds;
   elements.timerPage.classList.remove("is-flashing");
